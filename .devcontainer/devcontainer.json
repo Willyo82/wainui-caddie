@@ -1,0 +1,14 @@
+{
+  "name": "Fairway private iPhone preview",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [
+    8000
+  ],
+  "portsAttributes": {
+    "8000": {
+      "label": "Fairway private preview",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "bash -lc 'nohup python3 -m http.server 8000 --bind 0.0.0.0 >/tmp/fairway-server.log 2>&1 </dev/null &'"
+}
